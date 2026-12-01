@@ -50,7 +50,7 @@ jobs:
                 if: github.event_name == 'release'
                 run: build/automate.phar --version | grep -F "$GITHUB_REF_NAME"
 
-            -   uses: actions/upload-artifact@v5
+            -   uses: actions/upload-artifact@v7
                 name: Upload the PHAR artifact
                 with:
                     name: automate-phar
@@ -117,7 +117,7 @@ jobs:
             -   name: Ensure the static binary works
                 run: build/${{ matrix.filename }} --version
 
-            -   uses: actions/upload-artifact@v5
+            -   uses: actions/upload-artifact@v7
                 name: Upload the static binary artifact
                 with:
                     name: ${{ matrix.filename }}
